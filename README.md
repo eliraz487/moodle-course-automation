@@ -72,7 +72,7 @@ node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs
 node scripts/package-skill.mjs --out C:\packages\new-skill-release
 ```
 
-האריזה נבדקה ב-Windows עם `tar` התומך ב-ZIP. 21 בדיקות הכלים עברו בעת ההכנה. אלה אינן בדיקות מלאות של היישומים או הוכחה שהחשבון שלכם מתחבר לאתר מסוים.
+האריזה נבדקה ב-Windows עם `tar` התומך ב-ZIP. הבדיקות כוללות גם נתיבי Windows עם הבדלי אותיות גדולות/קטנות. אלה אינן בדיקות מלאות של היישומים או הוכחה שהחשבון שלכם מתחבר לאתר מסוים.
 
 ## היקף ההפצה
 

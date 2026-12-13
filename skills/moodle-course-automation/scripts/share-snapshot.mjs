@@ -112,7 +112,10 @@ export function createSnapshot({repo, out, archive = false, reviews = [], portab
   if (inside(root, resolveFuturePath(destination))) throw new Error('Destination must be outside the source repository.');
   if (fs.existsSync(destination)) throw new Error('Destination already exists; original artifacts will not be overwritten.');
   const toplevel = fs.realpathSync(git(root, ['rev-parse', '--show-toplevel']).trim());
-  if (root !== toplevel) throw new Error('Select the exact independent Git repository root.');
+  // Git for Windows can return a different drive/path casing than Node realpath.
+  const rootIdentity = fs.statSync(root);
+  const gitIdentity = fs.statSync(toplevel);
+  if (rootIdentity.dev !== gitIdentity.dev || rootIdentity.ino !== gitIdentity.ino) throw new Error('Select the exact independent Git repository root.');
   const project = projectIdentity(root);
   const commit = git(root, ['rev-parse', 'HEAD']).trim();
   const branch = git(root, ['rev-parse', '--abbrev-ref', 'HEAD']).trim();

@@ -110,6 +110,14 @@ test('does not mistake a nested directory or archival package for the current re
   assert.throws(() => createSnapshot({repo: root, out}), /Unsupported project/u);
 });
 
+test('accepts an identical repository directory with Windows path casing differences', {skip: process.platform !== 'win32'}, t => {
+  const {root, out} = fixture(t);
+  const alternateCase = root.replace(/^[a-z]:/iu, drive => drive === drive.toUpperCase() ? drive.toLowerCase() : drive.toUpperCase());
+  const result = createSnapshot({repo: alternateCase, out});
+  assert.equal(result.project, 'word-automation-server');
+  assert.ok(fs.existsSync(path.join(out, result.project, 'src/index.ts')));
+});
+
 test('portable export omits operator history and deployment while keeping source changes', t => {
   const {root, out} = fixture(t);
   for (const name of ['docs/portability/HANDOVER.md', 'manifests/module-tools.json', '.agents/skills/local/SKILL.md', 'deploy/private-host.json', '.gitlab-ci.yml']) {
