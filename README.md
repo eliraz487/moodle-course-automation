@@ -10,7 +10,7 @@
 - מתקין שאינו דורס סקיל קיים, והפעלה מקומית עם חשבון אישי מבודד.
 - כלי לאריזת סקיל וליצוא צילומי מקור נפרדים עם סינון סודות.
 
-המאגר מכיל את **הסקיל וכלי העזר שלו**, לא את קוד היישומים, חומרי הקורסים או השיחה המקורית. פרויקטי Word server, Word client ו-Classe נשארים נפרדים. הסקיל אינו נותן הרשאה לחשבון או לאתר Moodle.
+המאגר מכיל את **הסקיל, מתקין ציבורי וכלי העזר שלו**. קוד היישומים זמין בשלושה מאגרים ציבוריים עצמאיים ומותקן אוטומטית לפי הצורך; לא נדרשת גישה למאגרים פרטיים. לא נכללים חומרי הקורסים או השיחה המקורית. הסקיל אינו נותן הרשאה לחשבון או לאתר Moodle.
 
 ## התקנה
 
@@ -40,7 +40,17 @@ node .\moodle-course-automation\scripts\install.mjs
 אל תמחק קיים ואל תשתמש בחשבון או בחיבור של אדם אחר.
 ```
 
-לפעולות ההמרה והפרסום דרוש קוד היישום המתאים עם תלויות מותקנות. קוד היישומים **אינו נגיש אוטומטית דרך התקנת הסקיל**; בקשו גישה מורשית למאגרים או לחבילות מקור נפרדות. אין לבנות מחדש את האוטומציה רק מפני שהקוד טרם סופק.
+## התקנת האוטומציה, ללא גישה פרטית
+
+מתוך תיקיית הסקיל שהותקן או שחולץ, בחרו תיקייה חדשה:
+
+```powershell
+node scripts/bootstrap-runtime.mjs --to C:\projects\moodle-automation --only all --install --browser
+```
+
+אפשר לבחור `--only word` או `--only classe`. הפקודה מורידה קוד ציבורי, בודקת SHA-256, מחלצת כל פרויקט בנפרד ומתקינה תלויות ו-Chromium. היא אינה דורסת תיקייה קיימת, אינה מבקשת GitHub token או סיסמת Moodle ואינה מתחילה העברה לאתר. נדרשים Node 24, npm, `tar` וחיבור לאינטרנט. להתקנה בלי דפדפן השמיטו `--browser`; להורדת מקור בלבד השמיטו גם `--install`.
+
+המקורות הציבוריים: [שרת Word](https://github.com/eliraz487/moodle-word-runtime-server), [לקוח Word](https://github.com/eliraz487/moodle-word-runtime-client), [Classe](https://github.com/eliraz487/moodle-classe-runtime). אלה מאגרים נפרדים, ללא היסטוריית Git הפרטית.
 
 ## התחברות אישית
 
@@ -68,11 +78,13 @@ powershell -NoProfile -File .\scripts\start-personal-session.ps1 -Repository 'C:
 
 ```powershell
 cd .\skills\moodle-course-automation
-node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs
+node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs scripts/bootstrap-runtime.test.mjs
 node scripts/package-skill.mjs --out C:\packages\new-skill-release
 ```
 
 האריזה נבדקה ב-Windows עם `tar` התומך ב-ZIP. הבדיקות כוללות גם נתיבי Windows עם הבדלי אותיות גדולות/קטנות. אלה אינן בדיקות מלאות של היישומים או הוכחה שהחשבון שלכם מתחבר לאתר מסוים.
+
+בניית כל ארבעת חלקי היישומים עברה מהתקנת תלויות נקייה. בשרת Word עדיין קיימים שלושה מקרי קצה סינתטיים נכשלים; [תוצאות ומגבלות הבדיקה](skills/moodle-course-automation/references/runtime-validation.md). אין די בהתקנה מוצלחת כדי לאשר תקינות של שיעור ללא השוואה למקור.
 
 ## היקף ההפצה
 

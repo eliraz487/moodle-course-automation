@@ -2,6 +2,8 @@
 
 Resolve these paths relative to the chosen checkout. Never depend on a user's home directory. Repository identities and package scripts below were inspected on 2026-12-13; re-read them after updates.
 
+For a new recipient without code, use `scripts/bootstrap-runtime.mjs` from the skill. Its pinned public sources are listed in `assets/runtime-manifest.json`; no private repository access is required. Read [runtime-validation.md](runtime-validation.md) for current build results and known test failures. Public copies deliberately replace private handovers with generic onboarding.
+
 | Checkout | Identity | Main ownership |
 | --- | --- | --- |
 | Word server | root `package.json`: `word-automation-server` | Nest/Express, OOXML parsing, Drive, drafts, templates, Moodle sync |

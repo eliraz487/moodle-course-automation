@@ -34,6 +34,11 @@ test('rejects traversal and archive-option paths', () => {
   for (const name of ['../x', '/x', 'C:/x', 'src/../x', 'src\\x', 'src/x\n--bad']) assert.equal(classifyFile(name), 'unsafe-path');
 });
 
+test('keeps source data hooks while excluding operator datasets at package roots', () => {
+  for (const name of ['src/hooks/data/queryClient.ts', 'src/hooks/data/useRender.ts', 'client/src/hooks/data/useDatasets.ts']) assert.equal(classifyFile(name), 'source');
+  for (const name of ['data/lessons.json', 'datasets/private.json', 'server/data/learners.json', 'client/datasets/course.json']) assert.equal(classifyFile(name), 'private-or-generated');
+});
+
 test('env templates keep names, not credentials, connection strings or comments', () => {
   const actual = sanitizeExample('PORT=3001\nMOODLE_PASSWORD=not-for-sharing\n# private hint\nPOSTGRES_HOST=private-host\nVITE_KEY=not-for-browser\n');
   assert.equal(actual, 'PORT=3001\nMOODLE_PASSWORD=\n\nPOSTGRES_HOST=\nVITE_KEY=\n');

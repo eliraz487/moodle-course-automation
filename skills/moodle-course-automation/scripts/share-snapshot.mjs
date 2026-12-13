@@ -35,7 +35,7 @@ export function classifyFile(name) {
   if (name.includes('\\') || name.includes('\n') || name.includes('\r') || name.includes('\0') || name.startsWith('/') || /^[A-Za-z]:/u.test(name) || name.split('/').some(p => p === '..' || p === '.')) return 'unsafe-path';
   const parts = name.split('/');
   const base = parts.at(-1);
-  if (parts.some(p => /^(?:\.git|node_modules|output|dist|build|coverage|temp|tmp|data|datasets|uploads|backups|private-state|private-audit|browser-profiles|\.npm-cache|\.stitch|\.module-local|\.deployment-secrets|\.playwright[^/]*|\.migration[^/]*)$/iu.test(p))) return 'private-or-generated';
+  if (parts.some(p => /^(?:\.git|node_modules|output|dist|build|coverage|temp|tmp|uploads|backups|private-state|private-audit|browser-profiles|\.npm-cache|\.stitch|\.module-local|\.deployment-secrets|\.playwright[^/]*|\.migration[^/]*)$/iu.test(p)) || /^(?:(?:server|client)\/)?(?:data|datasets)\//iu.test(name)) return 'private-or-generated';
   if (/^(?:auth|credentials|secrets|storage[-_]state|moodle[-_]storage[-_]state|Cookies|Login Data|Web Data)(?:\..*)?$/iu.test(base) || /(?:production-access|pasted-text|transcript)/iu.test(base)) return 'private-file';
   if (base.startsWith('.env') && base !== '.env.example') return 'environment';
   if (/\.(?:log|pem|key|pfx|p12|htpasswd|sqlite\w*|db|zip|gz|7z|docx?|docm|pdf|pptx?|xlsx?|csv)$/iu.test(base)) return 'private-input-or-artifact';

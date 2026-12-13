@@ -23,4 +23,4 @@ jobs:
           node-version: '24'
       - name: Test Installation, Isolation And Source Export
         working-directory: skills/moodle-course-automation
-        run: node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs
+        run: node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs scripts/bootstrap-runtime.test.mjs
