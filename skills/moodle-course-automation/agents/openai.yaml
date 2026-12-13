@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moodle Course Automation"
+  short_description: "המרה ובקרת איכות של שיעורים, תוכן ושאלות ב-Moodle"
+  default_prompt: "השתמש ב-$moodle-course-automation לבדיקת השיעור מול המקור ולתכנון שינוי תחום ב-Moodle, תוך שמירת התוכן והעריכות הידניות."

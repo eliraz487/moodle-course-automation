@@ -1,0 +1,26 @@
+name: Validate Skill
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test Installation, Isolation And Source Export
+        working-directory: skills/moodle-course-automation
+        run: node --test scripts/share-snapshot.test.mjs scripts/personal-accounts.test.mjs
